@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sayang Kelsa ❤️</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        max-width: 350px;
+      }
+
+      h1 {
+        font-size: 2.3em;
+      }
+
+      button {
+        margin-top: 20px;
+        background: white;
+        color: #ff4d6d;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 30px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+
+      .hidden {
+        display: none;
+        margin-top: 20px;
+        animation: fadeIn 1.5s ease;
+      }
+
+      .gallery {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .gallery img {
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 15px;
+        animation: pop 0.8s ease forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(0);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 5s linear infinite;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Sayangku, <span id="name">Kelsa</span> ❤️</h1>
+      <p>Aku punya kejutan kecil buat kamu...</p>
+
+      <button onclick="showSurprise()">Klik di sini 💌</button>
+
+      <div id="surprise" class="hidden">
+        <p>
+          Terima kasih sudah nemenin aku sampai sekarang dan seterusnya💖 Aku
+          sayang kamu 🌹
+        </p>
+
+        <div class="gallery">
+          <!-- GANTI FOTO DI SINI -->
+          <img src="foto.jpg" class="photo-pop" />
+          <img src="foto2.jpg" class="photo-pop" />
+          <img src="foto3.jpg" class="photo-pop" />
+        </div>
+      </div>
+    </div>
+    <!-- GANTI LAGU DI SINI -->
+    <audio id="music" src="Kasih Putih.mp3"></audio>
+
+    </script>
+   
+    <script>
+      function showSurprise() {
+        document.getElementById("surprise").style.display = "block";
+
+        // Play music
+        document.getElementById("music").play();
+
+        showPhotos();
+      }
+
+      function showPhotos() {
+        const photos = ["wa.jpg", "foto2.jpg", "wa2.jpg"];
+
+        for (let i = 0; i < 15; i++) {
+          let img = document.createElement("img");
+          img.src = photos[Math.floor(Math.random() * photos.length)];
+          img.className = "floating-photo";
+          img.style.left = Math.random() * 100 + "vw";
+          img.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+          document.body.appendChild(img);
+
+          setTimeout(() => img.remove(), 7000);
+        }
+      }
+    </script>
+  </body>
+</html>
